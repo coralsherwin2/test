@@ -1,0 +1,77 @@
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+.stat-title { color: #666; font-size: 0.9rem; }
+.stat-info h3 { font-size: 1.8rem; margin: 5px 0; }
+.stat-icon { font-size: 2rem; }
+
+/* Middle Section (Chart + Depts) */
+.dashboard-middle {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+.chart-container {
+    flex: 2; /* Takes 66% width */
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+.dept-split-card {
+    flex: 1; /* Takes 33% width */
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* Chart Header */
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+.chart-toggles button {
+    border: none;
+    background: #f0f0f0;
+    padding: 5px 15px;
+    cursor: pointer;
+    margin-left: 5px;
+    border-radius: 5px;
+}
+.chart-toggles button.active {
+    background: #FFCD00;
+    font-weight: bold;
+}
+
+/* Department List */
+.dept-item { margin-top: 15px; }
+.dept-header { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 5px; }
+.progress-bar-bg { background: #eee; height: 8px; border-radius: 4px; overflow: hidden; }
+.progress-bar-fill { height: 100%; border-radius: 4px; }
+
+/* Recent Activity */
+.recent-activity-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+.activity-header { display: flex; justify-content: space-between; margin-bottom: 15px; }
+.activity-table { width: 100%; border-collapse: collapse; text-align: left; }
+.activity-table th { color: #888; font-size: 0.85rem; padding-bottom: 10px; border-bottom: 1px solid #eee; }
+.activity-table td { padding: 15px 0; border-bottom: 1px solid #f9f9f9; }

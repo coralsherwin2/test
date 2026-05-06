@@ -1,0 +1,192 @@
+/* src/components/admin/AdminHeader.css */
+
+.admin-header {
+    height: 70px; /* FIXED HEIGHT prevents it from getting too big */
+    background-color: black;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* --- LEFT SIDE (Yellow Section) --- */
+.header-left {
+    background-color: #FFCD00; /* TIP Yellow */
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding-left: 20px;
+    padding-right: 50px; /* Extra space for the slant */
+    
+    /* This creates the diagonal slant effect on the right side of the yellow bar */
+    clip-path: polygon(0 0, 100% 0, 85% 100%, 0% 100%);
+    width: auto;
+    min-width: 350px; /* Ensures text doesn't wrap awkwardly */
+}
+
+.header-logo-box {
+    margin-right: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.header-logo {
+    height: 45px; /* STRICTLY LIMIT the image height */
+    width: auto;  /* Maintain aspect ratio */
+    object-fit: contain;
+}
+
+.header-title-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.1;
+}
+
+.header-title-box h1 {
+    font-size: 14px;
+    font-weight: 800;
+    color: black;
+    margin: 0;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.header-title-box h2 {
+    font-size: 12px;
+    font-weight: 600;
+    color: black;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+/* --- RIGHT SIDE (Profile) --- */
+.header-right {
+    display: flex;
+    align-items: center;
+    padding-right: 30px;
+    height: 100%;
+}
+
+.user-profile-container {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    padding: 5px 10px;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+}
+
+.user-profile-container:hover {
+    background-color: rgba(255,255,255,0.15);
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+    margin-right: 12px;
+    color: white;
+}
+
+.user-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.2;
+}
+
+.user-role {
+    font-size: 0.75rem;
+    opacity: 0.8;
+}
+
+/* CONTAINER FOR AVATAR (Image or Icon) */
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #333; /* Background if image fails to load */
+    overflow: hidden;   /* Ensures square images are cropped to circles */
+    border: 2px solid rgba(255,255,255,0.2); /* Subtle border */
+}
+
+/* ACTUAL IMAGE STYLE */
+.header-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures image fills the circle without stretching */
+    display: block;
+}
+
+/* FALLBACK ICON STYLE */
+.default-avatar-icon {
+    font-size: 1.8rem;
+    color: #ccc;
+}
+
+.dropdown-arrow {
+    color: white;
+    font-size: 0.8rem;
+}
+
+/* --- DROPDOWN MENU --- */
+.profile-dropdown {
+    position: absolute;
+    top: 60px; /* Adjusted to sit right below the header container */
+    right: 0;
+    width: 180px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    overflow: hidden;
+    z-index: 1000;
+    border: 1px solid #eee;
+    animation: fadeIn 0.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.dropdown-item {
+    padding: 12px 20px;
+    color: #333;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dropdown-item:hover {
+    background-color: #f5f5f5;
+    color: #FFCD00; /* Highlight with TIP Yellow on hover */
+}
+
+.dropdown-divider {
+    height: 1px;
+    background-color: #eee;
+    margin: 0;
+}
+
+.dropdown-item.logout {
+    color: #d9534f;
+    border-top: 1px solid #eee;
+}
+
+.dropdown-item.logout:hover {
+    background-color: #fff5f5;
+    color: #c0392b;
+}

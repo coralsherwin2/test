@@ -1,0 +1,331 @@
+/* --- PAGE LAYOUT & HEADER (FIXED ALIGNMENT) --- */
+.employee-content {
+    /* Overrides the inline 20px in JSX to align with Categories and Reports */
+    padding: 30px !important; 
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+/* --- CONTAINER & LAYOUT --- */
+.emp-container {
+    background: #fff;
+    border-radius: 12px; /* Smoothed to match category table */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03); /* Softened to match category table */
+    overflow: hidden;
+    border: 1px solid #eee;
+}
+
+/* --- TOOLBAR (Search & Filters) --- */
+.emp-toolbar {
+    padding: 20px;
+    display: flex;
+    gap: 15px;
+    background: white; /* Changed from grey to match clean Categories header */
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.search-input {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px; /* Rounded to match Categories */
+    outline: none;
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+}
+
+.search-input:focus {
+    border-color: #ffcd00;
+}
+
+.filter-select {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px; /* Rounded to match Categories */
+    background: white;
+    cursor: pointer;
+    min-width: 150px;
+    outline: none;
+}
+
+.filter-select:focus {
+    border-color: #ffcd00;
+}
+
+/* --- TABLE STYLES --- */
+.emp-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.emp-table th {
+    background: #fcfcfc; /* Matched to Categories */
+    text-align: left;
+    padding: 18px 20px; /* Spacious padding */
+    color: #888;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.emp-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid #f5f5f5;
+    vertical-align: middle;
+    color: #444;
+    font-size: 0.95rem;
+}
+
+.emp-table tr:hover {
+    background-color: #fafafa;
+}
+
+/* --- USER CELL (Avatar + Name) --- */
+.user-cell {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #555;
+    font-size: 1rem;
+    text-transform: uppercase;
+}
+
+.user-info h4 { margin: 0; font-size: 0.95rem; color: #333; font-weight: 600; }
+.user-info p { margin: 2px 0 0; font-size: 0.8rem; color: #888; }
+
+/* --- BADGES --- */
+.badge-active {
+    background: #fff8e1; /* Light Yellow */
+    color: #f57f17;      /* Darker Orange/Yellow text */
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    border: 1px solid #ffe082;
+    display: inline-block;
+}
+
+.badge-inactive {
+    background: #f5f5f5;
+    color: #999;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    border: 1px solid #ddd;
+    display: inline-block;
+}
+
+/* --- BUTTONS --- */
+.btn-primary {
+    background-color: #ffcd00; /* TIP Yellow */
+    color: #212529;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px; /* Standardized to 8px */
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.1s ease, box-shadow 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #e6b800;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.btn-action {
+    background: white;
+    border: 1px solid #eee;
+    padding: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 5px;
+    transition: 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+}
+
+.btn-action:hover {
+    background: #f5f5f5;
+    border-color: #ccc;
+}
+
+/* --- MODAL STYLES --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(2px);
+}
+
+.modal-content {
+  background: white;
+  width: 700px; /* Standardized to 700px across the application */
+  max-width: 95%;
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  position: relative;
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Form Elements inside Modal */
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.9rem; color: #555; }
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #dfe6e9;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background: white;
+    box-sizing: border-box;
+    transition: all 0.2s;
+}
+.form-group input:focus, .form-group select:focus {
+    border-color: #ffcd00;
+    box-shadow: 0 0 0 3px rgba(255, 205, 0, 0.1);
+    outline: none;
+}
+
+/* Password Generator Button Group */
+.pass-group { display: flex; gap: 10px; }
+.btn-gen { 
+    background: #333; 
+    color: white; 
+    border: none; 
+    padding: 0 15px; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+.btn-gen:hover { background: #555; }
+
+/* --- Header --- */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 15px;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: #333;
+  font-weight: 700;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  color: #999;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.close-btn:hover {
+  color: #333;
+}
+
+/* --- Form Layout (THE GRID CHANGE) --- */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Two equal columns */
+  gap: 20px; /* Space between inputs */
+}
+
+/* --- Footer --- */
+.modal-footer {
+  display: flex;
+  justify-content: flex-end; 
+  gap: 12px;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.btn-secondary {
+  background: white;
+  color: #555;
+  border: 1px solid #ccc;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+  background: #f8f9fa;
+  border-color: #bbb;
+}
+
+.btn-save {
+  background-color: #ffc107;
+  color: #212529;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: all 0.2s;
+}
+
+.btn-save:hover {
+  background-color: #e0a800;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+}
+
+/* --- Animation --- */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Responsive: Stack on mobile --- */
+@media (max-width: 768px) {
+  .modal-content {
+    width: 95%;
+    padding: 20px;
+  }
+  .form-grid {
+    grid-template-columns: 1fr; /* Back to 1 column on phones */
+  }
+}

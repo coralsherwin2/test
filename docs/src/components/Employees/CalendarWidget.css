@@ -1,0 +1,75 @@
+/* CalendarWidget.css */
+
+/* The white box containing the calendar */
+.calendar-wrapper {
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+/* Remove default messy borders */
+.react-calendar {
+  width: 100% !important;
+  border: none !important;
+  font-family: 'Inter', sans-serif !important;
+  line-height: 1.125em !important;
+}
+
+/* Navigation (Month/Year) */
+.react-calendar__navigation button {
+  color: #333;
+  min-width: 44px;
+  background: none;
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 8px;
+}
+.react-calendar__navigation button:enabled:hover,
+.react-calendar__navigation button:enabled:focus {
+  background-color: #f0f0f0;
+}
+
+/* Weekday titles (Mon, Tue...) */
+.react-calendar__month-view__weekdays {
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 0.75em;
+  color: #888;
+  text-decoration: none; /* Removes underline */
+}
+.react-calendar__month-view__weekdays__weekday abbr {
+  text-decoration: none; /* Double ensure no underlines */
+}
+
+/* The Day Tiles */
+.react-calendar__tile {
+  max-width: 100%;
+  padding: 10px 6px;
+  background: none;
+  text-align: center;
+  line-height: 16px;
+  border-radius: 8px; /* Rounded selection */
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.react-calendar__tile:enabled:hover,
+.react-calendar__tile:enabled:focus {
+  background-color: #e6e6e6;
+}
+
+/* "Today" styling */
+.react-calendar__tile--now {
+  background: #FFF8E1 !important; /* Light Yellow */
+  color: #FFC107 !important;
+  font-weight: bold;
+}
+
+/* "Selected Date" styling (Matches your Theme) */
+.react-calendar__tile--active {
+  background: #FFC107 !important; /* THEME YELLOW */
+  color: black !important;
+  font-weight: bold;
+}

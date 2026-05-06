@@ -1,0 +1,213 @@
+/* --- Global Layout Wrapper --- */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f4f6f9;
+  font-family: 'Inter', sans-serif;
+}
+
+/* --- Main Content Area --- */
+.main-content {
+  flex: 1;
+  margin-left: 260px; 
+  display: flex;
+  justify-content: center; 
+  align-items: flex-start;
+  padding-top: 80px; 
+}
+
+/* --- Settings Specific Wrapper --- */
+.settings-wrapper {
+  background: white;
+  width: 680px;  
+  min-height: 480px; 
+  height: auto; 
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15); 
+  padding: 35px 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-right: 200px;
+}
+
+
+/* --- Page Header Text --- */
+.settings-page-header {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.settings-page-header h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #111827;
+  margin: 0 0 8px 0;
+}
+
+.settings-page-header p {
+  color: #6b7280;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* --- Body Area --- */
+.settings-body {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; 
+  flex-grow: 1;
+}
+
+/* --- Profile Image Preview Sizing --- */
+.settings-body img {
+    width: 120px;   
+    height: 120px;  
+    object-fit: cover; 
+    border-radius: 50%; 
+    border: 3px solid #fbbf24; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+    display: block; 
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 15px; 
+}
+
+/* --- Buttons & Footer --- */
+.settings-footer-bar {
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+/* SHARED STYLING FOR BOTH BUTTONS */
+.btn-save-primary, .btn-upload {
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #fbbf24; 
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3);
+  transition: all 0.2s ease;
+  text-align: center;
+  display: inline-block; 
+  box-sizing: border-box;
+}
+
+.btn-save-primary {
+  width: 100%;
+  max-width: 300px;
+  padding: 12px 24px;
+  font-size: 15px;
+}
+
+.btn-upload {
+  padding: 10px 20px;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.btn-save-primary:hover:not(:disabled), .btn-upload:hover {
+  background-color: #f59e0b;
+  transform: translateY(-1px);
+}
+
+.btn-save-primary:disabled {
+  background-color: #d1d5db;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.copyright-text {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+/* --- Modal Styles --- */
+.modal-overlay {
+  position: fixed;
+  inset: 0; 
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(2px);
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+.modal-content {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  width: 450px;
+  max-width: 90%;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  animation: popIn 0.2s ease-out forwards;
+}
+
+.modal-header .modal-icon {
+  font-size: 32px;
+  color: #fbbf24;
+  margin-bottom: 15px;
+}
+
+.modal-header h3 {
+  margin: 0 0 10px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.modal-body p {
+  color: #4b5563;
+  margin-bottom: 25px;
+  font-size: 0.95rem;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.btn-cancel, .btn-confirm {
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+
+.btn-cancel {
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.btn-cancel:hover {
+  background: #e5e7eb;
+}
+
+.btn-confirm {
+  background: #fbbf24;
+  color: #ffffff;
+}
+
+.btn-confirm:hover {
+  background: #f59e0b;
+}
+
+/* --- Animations --- */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes popIn { 
+  from { transform: scale(0.95); opacity: 0; } 
+  to { transform: scale(1); opacity: 1; } 
+}
