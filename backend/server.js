@@ -27,10 +27,10 @@ if (!fs.existsSync(uploadDir)){
 
 // --- DATABASE CONNECTION ---
 const db = mysql.createPool({
-    host: 'localhost',
-    user: 'root',
-    password: '', 
-    database: 'tip_ams_database',
+    host: 'sql210.ezyro.com',
+    user: 'ezyro_41842488',
+    password: 'CORALsherwin.123', 
+    database: 'ezyro_41842488_tip_ams_database',
     timezone: '+08:00' 
 });
 
