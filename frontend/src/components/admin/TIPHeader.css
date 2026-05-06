@@ -1,0 +1,116 @@
+/* Main Container */
+.tip-header-container {
+  display: flex;
+  height: 80px; /* Adjusted to match the visual weight of the image */
+  width: 100%;
+  font-family: 'Arial', sans-serif; /* T.I.P. uses a clean sans-serif */
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* 1. Logo Section (Dark Grey on far left) */
+.tip-logo-section {
+  width: 100px; /* Fixed width for the logo box */
+  background-color: #333333; /* Dark Grey background from image */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2; /* Sits on top */
+}
+
+.tip-logo {
+  max-width: 80%;
+  max-height: 80%;
+  object-fit: contain;
+}
+
+/* 2. Yellow Brand Section */
+.tip-brand-section {
+  background-color: #FFCD00; /* T.I.P. Yellow */
+  color: #000000;
+  display: flex;
+  align-items: center;
+  padding-left: 20px;
+  padding-right: 40px; /* Extra space for the slant */
+  position: relative;
+  /* This ensures the yellow bar expands to fit text but connects to the black bar */
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800; /* Extra Bold */
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* The Diagonal Cut Logic */
+.diagonal-separator {
+  position: absolute;
+  top: 0;
+  right: -20px; /* Push it out to the right */
+  width: 50px;
+  height: 100%;
+  background-color: #FFCD00; /* Same yellow */
+  transform: skewX(-20deg); /* The diagonal tilt */
+  z-index: 1;
+  border-right: 5px solid #000000; /* Optional: adds the black border line if needed */
+}
+
+/* 3. Black Navigation Section */
+.tip-nav-section {
+  flex-grow: 1; /* Fills the rest of the screen */
+  background-color: #000000; /* Pure Black */
+  display: flex;
+  justify-content: space-between; /* Links on left, Logout on right */
+  align-items: center;
+  padding-left: 40px; /* Space to clear the diagonal slant */
+  padding-right: 30px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+}
+
+/* Navigation Links Styling */
+.nav-link {
+  color: #b0b0b0; /* Light grey text */
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: color 0.3s;
+}
+
+.nav-link:hover {
+  color: #FFCD00; /* Yellow on hover */
+}
+
+.nav-link.active {
+  color: #FFCD00; /* Yellow when active */
+  border-bottom: 2px solid #FFCD00;
+}
+
+/* Logout Button */
+.logout-link {
+  background: none;
+  border: 1px solid #FFCD00;
+  color: #FFCD00;
+  padding: 8px 16px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+.logout-link:hover {
+  background-color: #FFCD00;
+  color: black;
+}
+

@@ -1,0 +1,157 @@
+/* Basic Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* --- Main Container (Background) --- */
+.main-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 40px 20px;
+  /* Added a dark overlay so text remains readable */
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5));
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* --- Login Card Styles --- */
+.login-card {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 450px;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  margin-bottom: 30px;
+  z-index: 1;
+}
+
+/* Logo positioning */
+.logo-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+/* Ensure logo fits nicely */
+.card-logo {
+  max-width: 100%;
+  height: auto;
+  max-height: 160px;
+  object-fit: contain;
+}
+
+/* --- Form Input Styles --- */
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-group1 label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+  color: black;
+  font-size: 16px;
+}
+
+.input-field-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 15px;
+  color: #888;
+  font-size: 18px;
+}
+
+.input-field-wrapper input {
+  width: 100%;
+  padding: 12px 15px 12px 45px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input-field-wrapper input:focus {
+  border-color: #FFC107;
+}
+
+::placeholder {
+  color: #aaa;
+  letter-spacing: 1px;
+}
+
+/* --- Checkbox Styles --- */
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.checkbox-group input[type="checkbox"] {
+  margin-right: 10px;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.checkbox-group label {
+  color: #666;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* --- Sign In Button Styles --- */
+.signin-button {
+  width: 100%;
+  padding: 15px;
+  background-color: #FFC107;
+  border: none;
+  border-radius: 8px;
+  color: #000;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.signin-button:hover {
+  background-color: #ffcd38;
+}
+
+/* --- Footer Styles --- */
+.footer-section {
+  text-align: center;
+  color: #fff; /* Changed to white to be visible against image backgrounds */
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.footer-links {
+  margin-top: 5px;
+}
+
+.footer-links a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}

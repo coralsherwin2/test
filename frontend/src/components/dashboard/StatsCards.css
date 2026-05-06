@@ -1,0 +1,67 @@
+/* src/components/dashboard/StatsCards.css */
+
+.stats-grid {
+    display: grid;
+    /* ✅ FIXED: This forces exactly 2 equal columns (2 on top, 2 on bottom) */
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px; /* Spacious padding */
+    border-radius: 12px; /* Smooth corners */
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start; /* Aligns text and icon to the top */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02); /* Very subtle shadow for depth */
+    transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px); /* Slight lift on hover */
+}
+
+/* LEFT SIDE: Text Info */
+.stat-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-title {
+    color: #888; /* Grey text for label */
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.stat-info h3 {
+    font-size: 2rem; /* Big, bold number */
+    font-weight: 700;
+    margin: 5px 0;
+    color: #222;
+}
+
+.stat-sub {
+    font-size: 0.8rem;
+    color: #666;
+    margin-top: 5px;
+}
+
+/* RIGHT SIDE: Icon */
+.stat-icon {
+    font-size: 1.8rem;
+    padding: 10px;
+    border-radius: 10px;
+    background-color: #F9FAFB; /* Light grey background behind icon */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: 1fr; 
+    }
+}

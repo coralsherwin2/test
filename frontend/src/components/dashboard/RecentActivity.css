@@ -1,0 +1,375 @@
+/* --- MAIN CARD --- */
+.recent-activity-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  border: 1px solid #eee;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.activity-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 15px;
+}
+
+.activity-header h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #333;
+  font-weight: 700;
+}
+
+/* --- THE NEW BUTTON --- */
+.btn-see-all {
+  background-color: #ffcd00; /* TIP Yellow */
+  color: #212529;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.btn-see-all:hover {
+  background-color: #e6b800;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* --- TABLE STYLES --- */
+.table-responsive {
+  overflow-x: auto;
+}
+
+.activity-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.activity-table th {
+  text-align: left;
+  padding: 15px 20px; 
+  font-size: 0.8rem;
+  color: #888;
+  font-weight: 600;
+  text-transform: uppercase;
+  background: #fcfcfc;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.activity-table td {
+  padding: 16px 20px; 
+  border-bottom: 1px solid #f5f5f5;
+  vertical-align: middle;
+  font-size: 0.95rem;
+}
+
+.activity-table tr:hover td {
+  background-color: #fafafa;
+}
+
+/* UI Badges */
+.time-badge {
+  background-color: #f1f5f9;
+  color: #475569;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid #e2e8f0;
+  display: inline-block; /* Prevents badge from stretching */
+}
+
+.status-indicator {
+  background-color: #f8f9fa;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  display: inline-block;
+  border: 1px solid #eee;
+}
+
+/* =========================================
+   THE MODAL OVERLAY & POPUP WIDGET
+   ========================================= */
+.activity-modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(3px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1050;
+}
+
+.activity-modal-content {
+  background: white;
+  width: 900px; /* Made slightly wider to fit 4 aligned columns comfortably */
+  max-width: 95%;
+  height: 80vh; 
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  animation: slideUp 0.3s ease;
+  overflow: hidden; 
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.activity-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 40px; /* Thicker padding to match new table margins */
+  border-bottom: 1px solid #eee;
+  background: white;
+}
+
+.activity-modal-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #333;
+  font-weight: 700;
+}
+
+.activity-modal-header .close-btn {
+  background: #f8f9fa;
+  border: 1px solid #eee;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: #888;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.activity-modal-header .close-btn:hover {
+  color: #e74c3c;
+  background: #fff0f0;
+  border-color: #fbdada;
+}
+
+.activity-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0; 
+  background: #fff;
+}
+
+/* --- SPECIFIC MODAL TABLE FIXES --- */
+.full-history-table {
+  /* ✅ FIX 1: Forces the 4 columns to be exactly the same width */
+  table-layout: fixed; 
+  width: 100%;
+}
+
+.full-history-table th {
+  position: sticky;
+  top: 0;
+  background: #f8f9fa;
+  z-index: 1;
+  box-shadow: 0 2px 2px -1px rgba(0,0,0,0.1);
+  padding: 18px 20px; 
+}
+
+.full-history-table td {
+  padding: 18px 20px; 
+}
+
+/* ✅ FIX 2: Pushes the very first column inward to create a left margin */
+.full-history-table th:first-child,
+.full-history-table td:first-child {
+  padding-left: 40px; 
+}
+
+/* ✅ FIX 3: Pushes the very last column inward to create a right margin */
+.full-history-table th:last-child,
+.full-history-table td:last-child {
+  padding-right: 40px; 
+}
+
+/* --- PAGINATION STYLES --- */
+.pagination-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px; /* Thicker padding to match new table margins */
+  background: #ffffff;
+  border-top: 1px solid #eee;
+  position: sticky;
+  bottom: 0; 
+  z-index: 10;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.02); 
+}
+
+.page-numbers {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap; 
+  justify-content: center;
+}
+
+.page-btn {
+  padding: 8px 14px;
+  border: 1px solid #ddd;
+  background: white;
+  color: #555;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.page-btn:hover:not(:disabled) {
+  background: #f8f9fa;
+  border-color: #bbb;
+  color: #333;
+}
+
+.page-btn.active {
+  background: #ffcd00; /* TIP Yellow */
+  color: #212529;
+  border-color: #ffcd00;
+}
+
+.page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background: #f9f9f9;
+}
+
+.nav-btn {
+  background: #f8f9fa;
+}
+
+/* Update these in your existing CSS */
+
+.main-title {
+  background-color: #ffcd00; /* TIP Yellow box */
+  padding: 8px 15px;
+  border-radius: 4px;
+  font-size: 1.1rem;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-weight: 800;
+}
+
+.sub-text {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin: 5px 0 0 5px; /* Slight offset for alignment */
+  font-weight: 500;
+}
+
+/* Fix for the white text issue on User Names */
+.activity-table .user-name {
+  font-weight: 700;
+  color: #ffffff !important; /* Force visible color */
+}
+
+/* Modal Overlay Styling */
+.activity-modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(15, 23, 42, 0.8); /* Dark slate semi-transparent */
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+/* --- TABLE ALIGNMENT FIXES --- */
+
+/* 1. Logged Time Column */
+.time-td {
+  width: 25%; /* Keeps column width consistent */
+}
+
+.time-row {
+  display: flex;
+  align-items: center; /* Centers items vertically */
+  gap: 10px; /* Space between the box and the text */
+}
+
+.time-badge {
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #334155;
+  display: inline-block;
+  min-width: 85px;
+  text-align: center;
+}
+
+.check-label {
+  font-size: 10px;
+  color: #94a3b8;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  white-space: nowrap; /* Prevents text from wrapping to 2nd line */
+}
+
+/* 2. System Status Column */
+.status-td {
+  width: 20%;
+  text-align: left; /* Aligns pills to the start of the column */
+}
+
+.status-pill {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: capitalize;
+  display: inline-block;
+  min-width: 110px; /* Uniform width for all status pills */
+  text-align: center;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+/* 3. User Name Color Fix */
+.user-name {
+  font-weight: 700;
+  color: #ffffff !important; /* Forces dark color so it's not white/hidden */
+  margin-bottom: 2px;
+}
+
+.user-id {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+/* 4. General Table spacing */
+.activity-table th, .activity-table td {
+  padding: 15px 20px;
+  vertical-align: middle;
+}

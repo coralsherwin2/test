@@ -1,0 +1,47 @@
+/* --- Global Layout --- */
+.dashboard-container {
+  min-height: 100vh;
+  background-color: #f4f5f7; /* Light grey background */
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.dashboard-content {
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* --- Grid System --- */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr; /* 2 Columns: Left is wider */
+  gap: 25px;
+  margin-top: 25px;
+}
+
+@media (max-width: 900px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr; /* Stack on mobile/tablet */
+  }
+}
+
+.grid-left, .grid-right {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* --- Shared Card Styles --- */
+.dash-card {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+  position: relative;
+}
+
+/* --- Typography Utilities --- */
+h3 { margin: 0; color: #333; }
+p { margin: 0; color: #666; }
